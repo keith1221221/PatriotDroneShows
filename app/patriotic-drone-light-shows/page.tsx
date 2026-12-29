@@ -101,7 +101,18 @@ const TIERS: Tier[] = [
 
 export default function PatrioticDroneLightShowsPage() {
   return (
-    <main className="bg-black text-white">
+    <div className="bg-black text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Patriotic Drone Light Shows",
+          url: "https://www.patriotdroneshows.com/patriotic-drone-light-shows",
+          provider: { "@type": "Organization", name: "Patriot Drone Shows", url: "https://www.patriotdroneshows.com" },
+          areaServed: "United States",
+        }) }}
+      />
       {/* ================= TOP INTRO (NO HERO IMAGE) ================= */}
       <section className="pt-12 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center">
@@ -234,7 +245,20 @@ export default function PatrioticDroneLightShowsPage() {
           ))}
         </div>
       </section>
-    </main>
+        <section id="planner-guide" className="mx-auto my-12 max-w-4xl space-y-5 rounded-3xl border border-white/15 bg-white/5 p-6 leading-relaxed text-gray-200 md:p-9">
+          <h2 className="font-orbitron text-2xl font-bold text-white">How should a city compare July Fourth drone show bids?</h2>
+          <p>Start with the audience map. Give each bidder the same park boundaries, viewing areas, event schedule and proposed launch space. Ask for a sketch showing what spectators at both ends of the park will see. A flag that looks clear from the grandstand may look narrow from a side street.</p>
+          <ol className="list-decimal space-y-4 pl-5">
+            <li><strong>Compare the program.</strong> Request the minutes of visible animation, the number of original scenes and a preview of the most detailed formation. Ask who owns the artwork and how many revisions are included.</li>
+            <li><strong>Compare the full price.</strong> Have vendors itemize travel, staffing, barriers, music coordination, insurance and site review. Identify any city staff or equipment the quote assumes will be available.</li>
+            <li><strong>Plan for a change in weather.</strong> Ask who makes the decision to delay, how the city will notify residents and what a second show date would cost.</li>
+          </ol>
+          <p>If reducing fireworks smoke is a priority, specify an LED-only display and ask bidders to identify any proposed pyrotechnics separately. Include a sound plan for residents near the park.</p>
+          <p><Link className="underline" href="/contact">Send the park map and date to Patriot Drone Shows</Link> for a site-specific discussion.</p>
+          <p className="text-sm text-gray-400">Patriot Drone Shows · Updated <time dateTime="2026-12-17">December 17, 2026</time></p>
+        </section>
+
+    </div>
   );
 }
 

@@ -27,31 +27,26 @@ const nextConfig = {
         destination: "/faq",
         permanent: true,
       },
-      {
-        source: "/drone-advertising-las-vegas.html",
-        destination: "/drone-advertising",
-        permanent: true,
-      },
 
       // ✅ Current / preferred slugs
       {
+        source: "/request-a-quote",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/patriotic-drone-shows",
+        destination: "/patriotic-drone-light-shows",
+        permanent: true,
+      },
+      {
         source: "/drone-light-shows",
-        destination: "/las-vegas-drone-light-shows",
+        destination: "/patriotic-drone-light-shows",
         permanent: true,
       },
       {
         source: "/drone-light-show",
-        destination: "/las-vegas-drone-light-shows",
-        permanent: true,
-      },
-      {
-        source: "/wedding",
-        destination: "/weddings",
-        permanent: true,
-      },
-      {
-        source: "/conventions",
-        destination: "/conventions-trade-shows",
+        destination: "/patriotic-drone-light-shows",
         permanent: true,
       },
     ];

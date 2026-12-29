@@ -36,11 +36,11 @@ export default function HeaderPatriot() {
 
           {/* BRAND */}
           <Link href="/" className="flex items-center">
-            <h1 className="font-orbitron font-bold text-lg sm:text-xl tracking-wide flex gap-2">
+            <span className="font-orbitron font-bold text-lg sm:text-xl tracking-wide flex gap-2">
               <span className="text-red-500">PATRIOT</span>
               <span className="text-white">DRONE</span>
               <span className="text-blue-500">SHOWS</span>
-            </h1>
+            </span>
           </Link>
 
           {/* Desktop Nav */}

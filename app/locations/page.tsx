@@ -151,7 +151,7 @@ export default function LocationsPage() {
                 Contact Us
               </Link>
               <Link
-                href="/patriotic-drone-shows"
+                href="/patriotic-drone-light-shows"
                 className="inline-flex items-center justify-center px-10 py-4 border border-white/30 text-white font-bold rounded-full hover:bg-white/10 transition font-orbitron"
               >
                 Explore Patriotic Shows
