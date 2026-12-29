@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/arizona-drone-light-shows",
     "/colorado-drone-light-shows",
     "/utah-drone-light-shows",
+    "/national-drone-light-show-operator",
+    "/faq",
     "/contact",
     // add if they exist + you want indexed:
     // "/portfolio",

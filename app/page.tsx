@@ -4,17 +4,17 @@ import Script from "next/script";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Patriotic Drone Light Shows Nationwide | Patriot Drone Shows",
+  title: { absolute: "Patriotic Drone Light Shows Nationwide | Patriot Drone Shows" },
   description:
     "Patriot Drone Shows produces large-scale patriotic drone light shows nationwide for America 250, July 4th, Veterans Day, Memorial Day, and city celebrations — a modern alternative to fireworks.",
   alternates: {
-    canonical: "https://www.patriotdroneshows.com/patriotic-drone-light-shows",
+    canonical: "https://www.patriotdroneshows.com/",
   },
   openGraph: {
     title: "Patriotic Drone Light Shows Nationwide | Patriot Drone Shows",
     description:
       "Nationwide patriotic drone shows for America 250 and major city celebrations — a modern alternative to fireworks without fallout.",
-    url: "https://www.patriotdroneshows.com/patriotic-drone-light-shows",
+    url: "https://www.patriotdroneshows.com/",
     siteName: "Patriot Drone Shows",
     images: [
       {

@@ -1,131 +1,124 @@
-'use client'
+import Link from "next/link";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
-import { useState } from 'react'
-import Header from '@/components/HeaderPatriot'
-import Footer from '@/components/FooterPatriot'
+export const metadata: Metadata = {
+  title: "Drone Show FAQ for Cities and Event Planners",
+  description:
+    "Answers for cities and event planners on drone show cost, drone counts, FAA rules, insurance, weather, site needs and booking for July 4th and other holidays.",
+  alternates: {
+    canonical: "https://www.patriotdroneshows.com/faq",
+  },
+};
 
-interface FAQItem {
-  question: string
-  answer: string
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="text-white underline underline-offset-4 hover:text-gray-300 transition">
+      {children}
+    </Link>
+  );
 }
 
-const faqData: FAQItem[] = [
+const FAQS: { q: string; a: ReactNode }[] = [
   {
-    question: "How much does a drone light show cost?",
-    answer: "Our pricing starts at $5,000 for a standard wedding drone light show, including three custom elements."
+    q: "How much does a drone show cost?",
+    a: "Price depends on drone count, custom animation, show length, travel and site needs. Send us your city, date and crowd size, and we will reply with a recommended drone count and a price range.",
   },
   {
-    question: "Are drone light shows safe?",
-    answer: "Yes! Our drone shows are FAA-approved, and we follow strict safety regulations."
+    q: "How many drones do we need?",
+    a: (
+      <>
+        Our standard options are 150, 200 and 400 drones. Smaller venues with close viewing often suit 150. Mid-size city events often suit 200.{" "}
+        <TextLink href="/patriotic-drone-light-shows#planner-guide">July 4th headline shows</TextLink>{" "}
+        with large crowds are a better fit for 400.
+      </>
+    ),
   },
   {
-    question: "How far in advance should we book?",
-    answer: "Depending on your venue's location, we can schedule a show in as little as 72 hours. If your event is in a densely populated area, we require at least 30 days to secure FAA authorization."
+    q: "How long is a show?",
+    a: "Most patriotic shows run 8 to 15 minutes and can be set to music.",
   },
   {
-    question: "What happens if there is bad weather?",
-    answer: "We have a flexible refund policy in case of weather-related cancellations. Contact us for details."
+    q: "Can a drone show replace fireworks?",
+    a: "Yes. An LED drone show has no explosions, smoke or falling debris, which helps where fire risk or noise is a concern. It is a different experience from fireworks: quieter, and built around pictures, words and storytelling.",
   },
   {
-    question: "How much space do you need for a drone show?",
-    answer: "We need about the size of a basketball court for launch, but the full safety radius varies based on location and local airspace regulations."
-  }
-]
+    q: "What can you show in the sky?",
+    a: "Flags, eagles, stars, dates, your city's name, sponsor logos and custom scenes for your community.",
+  },
+  {
+    q: "Are your shows FAA compliant and insured?",
+    a: "We operate under FAA Part 107 and carry insurance. We can provide the documents your city or venue requires.",
+  },
+  {
+    q: "What space do you need?",
+    a: "We need an approved launch and landing area, a clear flight area and separation from the crowd. The exact footprint depends on drone count and the site, so a map of your park or venue is the best place to start.",
+  },
+  {
+    q: "What happens if the weather is bad?",
+    a: "Wind, rain or low cloud can delay or stop a show. We agree on the decision process and backup date options with you before the event.",
+  },
+  {
+    q: "How far ahead should a city book?",
+    a: "As early as you can, especially for July 4th. Many cities choose a vendor months ahead, and airspace approval can add time.",
+  },
+  {
+    q: "Where do you fly?",
+    a: (
+      <>
+        We serve events nationwide, with a focus on{" "}
+        <TextLink href="/arizona-drone-light-shows">Arizona</TextLink>,{" "}
+        <TextLink href="/california-drone-light-shows">California</TextLink>,{" "}
+        <TextLink href="/colorado-drone-light-shows">Colorado</TextLink>,{" "}
+        <TextLink href="/nevada-drone-light-shows">Nevada</TextLink> and{" "}
+        <TextLink href="/utah-drone-light-shows">Utah</TextLink>.
+      </>
+    ),
+  },
+];
 
-export default function FAQ() {
-  const [openItems, setOpenItems] = useState<Set<number>>(new Set())
-
-  const toggleFAQ = (index: number) => {
-    const newOpenItems = new Set(openItems)
-    if (newOpenItems.has(index)) {
-      newOpenItems.delete(index)
-    } else {
-      newOpenItems.add(index)
-    }
-    setOpenItems(newOpenItems)
-  }
-
+export default function FAQPage() {
   return (
-    <>
-      <Header />
-
-      <main>
-        {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-black pt-20 px-4 sm:px-6">
-          <div className="text-center z-10 px-4 sm:px-8 max-w-4xl mx-auto">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 sm:mb-8 text-white">
-              Drone Light Shows in Las Vegas
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-6 sm:mb-8">
-              Experience breathtaking drone light shows for weddings, corporate events, and festivals.
-            </p>
-          </div>
-        </section>
-
-        {/* FAQ Section */}
-        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8" id="faq-section">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-10 sm:mb-12 md:mb-16 text-white">
-              Frequently Asked Questions
-            </h2>
-            
-            <div className="space-y-4 sm:space-y-6">
-              {faqData.map((item, index) => (
-                <div 
-                  key={index}
-                  className="bg-gray-900 rounded-lg overflow-hidden transition-all duration-300"
-                >
-                  <button
-                    onClick={() => toggleFAQ(index)}
-                    className="w-full text-left p-4 sm:p-6 focus:outline-none hover:bg-gray-800 transition-colors"
-                  >
-                    <div className="flex justify-between items-center gap-3 sm:gap-4">
-                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-white pr-2 sm:pr-4">
-                        {item.question}
-                      </h3>
-                      <i 
-                        className={`fas fa-chevron-down text-neon-cyan transition-transform duration-300 flex-shrink-0 ${
-                          openItems.has(index) ? 'transform rotate-180' : ''
-                        }`}
-                      ></i>
-                    </div>
-                  </button>
-                  
-                  <div 
-                    className={`overflow-hidden transition-all duration-300 ${
-                      openItems.has(index) ? 'max-h-96' : 'max-h-0'
-                    }`}
-                  >
-                    <div className="px-4 sm:px-6 pb-4 sm:pb-6">
-                      <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed">
-                        {item.answer}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 text-center bg-gray-900">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 text-white">
-            Ready to Light Up the Sky?
-          </h2>
-          <p className="text-base sm:text-lg md:text-xl text-gray-300 mb-6 sm:mb-8 px-4">
-            Contact us today to plan your custom drone light show in Las Vegas!
+    <div className="bg-black text-white">
+      <section className="pt-12 sm:pt-24 pb-12 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="font-orbitron text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
+            Drone Show FAQ for Cities and Event Planners
+          </h1>
+          <p className="text-lg text-gray-300 mt-6 max-w-3xl mx-auto leading-relaxed">
+            Straight answers on cost, safety, site needs and scheduling for July 4th, Memorial Day, Veterans Day and community events.
           </p>
-          <a 
-            href="/contact" 
-            className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-neon-cyan text-black font-bold rounded-full hover:bg-cyan-400 transition-colors text-sm sm:text-base"
-          >
-            Get Started
-          </a>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      <Footer />
-    </>
-  )
+      <section className="pb-20 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto space-y-6">
+          {FAQS.map((f) => (
+            <div
+              key={f.q}
+              className="p-6 sm:p-8 bg-gray-900 rounded-3xl border border-gray-800 shadow-lg"
+            >
+              <h2 className="font-orbitron text-xl font-bold mb-3">{f.q}</h2>
+              <p className="text-gray-300 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-20 px-6 text-center bg-gradient-to-b from-gray-900 to-black border-t border-white/10">
+        <h2 className="font-orbitron text-3xl md:text-4xl font-bold mb-6">
+          Planning a show for your city?
+        </h2>
+        <p className="text-lg text-gray-300 max-w-3xl mx-auto mb-10">
+          Tell us your city, date and expected crowd.
+        </p>
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center px-10 py-4 bg-gradient-to-r from-red-500 via-white to-blue-500 text-black font-bold rounded-full hover:opacity-90 transition font-orbitron"
+        >
+          Request a Quote
+        </Link>
+      </section>
+    </div>
+  );
 }
