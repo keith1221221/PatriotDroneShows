@@ -22,7 +22,7 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 const FAQS: { q: string; a: ReactNode }[] = [
   {
     q: "How much does a drone show cost?",
-    a: "Price depends on drone count, custom animation, show length, travel and site needs. Send us your city, date and crowd size, and we will reply with a recommended drone count and a price range.",
+    a: "Shows start at $15,000. The final price depends on drone count, custom animation, show length, travel and site needs. Send us your city, date and crowd size, and we will reply with a recommended drone count and a price range.",
   },
   {
     q: "How many drones do we need?",
