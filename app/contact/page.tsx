@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "./ContactForm";
+import JulyDatesNotice from "@/components/JulyDatesNotice";
 
 export const metadata: Metadata = {
   title: "Contact Patriot Drone Shows | Request a Drone Show Quote",
@@ -23,6 +24,9 @@ export default function ContactPage() {
             Tell us your city, event date, and what you want in the sky. We’ll reply fast
             with a recommended drone count, pricing range, and next steps.
           </p>
+        </div>
+        <div className="mt-8">
+          <JulyDatesNotice showLink={false} />
         </div>
       </section>
 

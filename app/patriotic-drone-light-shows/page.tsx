@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JulyDatesNotice from "@/components/JulyDatesNotice";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -148,6 +149,10 @@ export default function PatrioticDroneLightShowsPage() {
             >
               See Drone Count Options
             </Link>
+          </div>
+
+          <div className="mt-10">
+            <JulyDatesNotice />
           </div>
 
           <p className="mt-5 text-xs sm:text-sm text-gray-400">

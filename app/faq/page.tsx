@@ -59,6 +59,10 @@ const FAQS: { q: string; a: ReactNode }[] = [
     a: "Wind, rain or low cloud can delay or stop a show. We agree on the decision process and backup date options with you before the event.",
   },
   {
+    q: "Which dates are open for July 2027?",
+    a: "We are now booking Friday, July 2 and Saturday, July 3, 2027. Both nights are a great way to open the holiday weekend. For any other date, send us a request and we will confirm availability.",
+  },
+  {
     q: "How far ahead should a city book?",
     a: "As early as you can, especially for July 4th. Many cities choose a vendor months ahead, and airspace approval can add time.",
   },

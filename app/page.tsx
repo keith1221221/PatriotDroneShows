@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import type { Metadata } from "next";
+import JulyDatesNotice from "@/components/JulyDatesNotice";
 
 export const metadata: Metadata = {
   title: { absolute: "Patriotic Drone Light Shows Nationwide | Patriot Drone Shows" },
@@ -216,6 +217,10 @@ export default function PatrioticDroneShowsPage() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="px-4 sm:px-6 pt-6">
+          <JulyDatesNotice />
         </div>
 
         {/* ================= PRIMARY CTA BUTTONS ================= */}
